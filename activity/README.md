@@ -1,17 +1,13 @@
-# activity
+# Product Explorer - Offline Storage Class Activity
 
-A new Flutter project.
+Implementation of `OfflineStorage-Class-Activity-ProductExplorer.pdf`.
 
-## Getting Started
+- `settings_service.dart`: saves dark mode and the last selected category with shared_preferences.
+- `database_helper.dart`: creates the SQLite cached_products table and provides cache, read, and clear methods.
+- `product_bloc.dart`: shows cached products first and refreshes from the API in the background. Preserves cached products when offline and keeps search and category filters active.
+- `product.dart` and `api_service.dart`: product model and Fake Store API loading.
+- `main.dart` and `home_screen.dart`: saved theme, search, category chips, product grid, and refresh controls.
 
-This project is a starting point for a Flutter application.
+Run from this directory with `flutter pub get`, then `flutter run` on Android or iOS. The standard sqflite plugin also supports macOS; Windows, Linux, and web database storage require additional setup.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Product details are cached locally. Image URLs are saved, but image files are not downloaded for offline use; unavailable images display a placeholder.

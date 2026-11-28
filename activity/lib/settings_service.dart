@@ -4,7 +4,7 @@ class SettingsService {
   static const _kDarkMode = 'dark_mode';
   static const _kLastCategory = 'last_category';
 
-  Future<void> setDarkModel(bool value) async {
+  Future<void> setDarkMode(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kDarkMode, value);
   }
@@ -16,16 +16,15 @@ class SettingsService {
 
   Future<void> setLastCategory(String? category) async {
     final prefs = await SharedPreferences.getInstance();
-    if (category==null){
+    if (category == null) {
       await prefs.remove(_kLastCategory);
-    }
-    else {
-      await prefs.setString(_kLastCategory,category);
+    } else {
+      await prefs.setString(_kLastCategory, category);
     }
   }
-    Future<String?> getLastCategory() async {
-  final prefs = await SharedPreferences.getInstance();
-  return prefs.getString(_kLastCategory);
- }
 
+  Future<String?> getLastCategory() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_kLastCategory);
+  }
 }
